@@ -612,3 +612,12 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
         space = " "
 
     return f"{value_}{space}{ordinal_}{unit}"
+
+
+def short_metric(value: int | float) -> str:
+    """Format a number into compact K/M/B notation (e.g., 1500 -> '1.5K')."""
+    num = float(value)
+    for suffix, threshold in (("B", 1_000_000_000), ("M", 1_000_000), ("K", 1_000)):
+        if abs(num) >= threshold:
+            return f"{num / threshold:.1f}{suffix}"
+    return str(value)

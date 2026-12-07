@@ -56,3 +56,5 @@ __all__ = [
     "scientific",
     "thousands_separator",
 ]
+from humanize.number import short_metric
+__all__ = [*__all__, "short_metric"]
